@@ -1,0 +1,44 @@
+# Anni - shared foundation for the Anni tools
+# Copyright (C) 2026 KoiNoYume7
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Deep Sea: Ink-blue depths, teal glow, periwinkle structure.
+# Edit any hex value below; every Anni tool using this palette follows.
+
+name = "deep-sea"
+title = "Deep Sea"
+dark = true
+
+[colors]
+background     = "#0A1016"   # app background
+surface        = "#111A22"   # cards and panels
+panel          = "#18242F"   # headers, hover, selected rows
+foreground     = "#E3EEF5"   # normal text
+muted          = "#7F98AA"   # secondary text, labels
+faint          = "#3E5161"   # disabled text, hints
+border         = "#1F2F3C"   # borders at rest
+"border-focus" = "#2E4556"   # border of the focused widget
+primary        = "#4FD1C5"   # brand colour, focus, key highlights
+secondary      = "#7AA7FF"   # structure, secondary highlights
+accent         = "#A3E8FF"   # small highlights, links
+success        = "#6EE7A0"   # ok, done, in sync
+warning        = "#F5C26B"   # attention, drift, pending
+error          = "#FF6F7D"   # failure, destructive actions
+
+# Optional: raw Textual theme variables, for fine-tuning beyond the roles.
+# [variables]
+# "block-cursor-background" = "#3A2A3A"

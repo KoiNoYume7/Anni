@@ -1,0 +1,44 @@
+# Anni - shared foundation for the Anni tools
+# Copyright (C) 2026 KoiNoYume7
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Midnight Ember: Deep plum night, lilac structure, ember highlights (AnniZip's look).
+# Edit any hex value below; every Anni tool using this palette follows.
+
+name = "midnight-ember"
+title = "Midnight Ember"
+dark = true
+
+[colors]
+background     = "#0E0B14"   # app background
+surface        = "#17131F"   # cards and panels
+panel          = "#211B2C"   # headers, hover, selected rows
+foreground     = "#EDE6F5"   # normal text
+muted          = "#8C80A3"   # secondary text, labels
+faint          = "#4A4060"   # disabled text, hints
+border         = "#2F2740"   # borders at rest
+"border-focus" = "#463A5C"   # border of the focused widget
+primary        = "#FF8A5B"   # brand colour, focus, key highlights
+secondary      = "#B69CFF"   # structure, secondary highlights
+accent         = "#B69CFF"   # small highlights, links
+success        = "#5EE6A8"   # ok, done, in sync
+warning        = "#FFC857"   # attention, drift, pending
+error          = "#FF5D73"   # failure, destructive actions
+
+# Optional: raw Textual theme variables, for fine-tuning beyond the roles.
+# [variables]
+# "block-cursor-background" = "#3A2A3A"

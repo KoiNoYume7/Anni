@@ -1,0 +1,44 @@
+# Anni - shared foundation for the Anni tools
+# Copyright (C) 2026 KoiNoYume7
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Sakura Night: Near-black rose, blossom pink with a cool mint counterpoint.
+# Edit any hex value below; every Anni tool using this palette follows.
+
+name = "sakura-night"
+title = "Sakura Night"
+dark = true
+
+[colors]
+background     = "#120E12"   # app background
+surface        = "#1C161C"   # cards and panels
+panel          = "#271E27"   # headers, hover, selected rows
+foreground     = "#F4E9EF"   # normal text
+muted          = "#A38B98"   # secondary text, labels
+faint          = "#54444D"   # disabled text, hints
+border         = "#33272F"   # borders at rest
+"border-focus" = "#4D3A46"   # border of the focused widget
+primary        = "#FF8FB8"   # brand colour, focus, key highlights
+secondary      = "#9FD8CB"   # structure, secondary highlights
+accent         = "#FFD3E2"   # small highlights, links
+success        = "#7FE0A8"   # ok, done, in sync
+warning        = "#F7C873"   # attention, drift, pending
+error          = "#FF6B7F"   # failure, destructive actions
+
+# Optional: raw Textual theme variables, for fine-tuning beyond the roles.
+# [variables]
+# "block-cursor-background" = "#3A2A3A"

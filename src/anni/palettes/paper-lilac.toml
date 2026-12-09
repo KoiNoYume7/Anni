@@ -1,0 +1,44 @@
+# Anni - shared foundation for the Anni tools
+# Copyright (C) 2026 KoiNoYume7
+#
+# This program is free software: you can redistribute it and/or modify
+# it under the terms of the GNU General Public License as published by
+# the Free Software Foundation, either version 3 of the License, or
+# (at your option) any later version.
+#
+# This program is distributed in the hope that it will be useful,
+# but WITHOUT ANY WARRANTY; without even the implied warranty of
+# MERCHANTABILITY or FITNESS FOR A PARTICULAR PURPOSE.  See the
+# GNU General Public License for more details.
+#
+# You should have received a copy of the GNU General Public License
+# along with this program.  If not, see <https://www.gnu.org/licenses/>.
+#
+# SPDX-License-Identifier: GPL-3.0-or-later
+
+# Paper Lilac: Light theme: warm paper, violet ink, terracotta structure.
+# Edit any hex value below; every Anni tool using this palette follows.
+
+name = "paper-lilac"
+title = "Paper Lilac"
+dark = false
+
+[colors]
+background     = "#F7F4FB"   # app background
+surface        = "#FFFFFF"   # cards and panels
+panel          = "#EEE8F6"   # headers, hover, selected rows
+foreground     = "#2A2236"   # normal text
+muted          = "#6E6480"   # secondary text, labels
+faint          = "#A79EB6"   # disabled text, hints
+border         = "#DDD4EA"   # borders at rest
+"border-focus" = "#B9A8D6"   # border of the focused widget
+primary        = "#7C4DFF"   # brand colour, focus, key highlights
+secondary      = "#E0703F"   # structure, secondary highlights
+accent         = "#C2185B"   # small highlights, links
+success        = "#2E9E6A"   # ok, done, in sync
+warning        = "#B7791F"   # attention, drift, pending
+error          = "#D33A4F"   # failure, destructive actions
+
+# Optional: raw Textual theme variables, for fine-tuning beyond the roles.
+# [variables]
+# "block-cursor-background" = "#3A2A3A"
