@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anni"
-version = "0.1.0"
+version = "0.2.0"
 description = "Shared foundation for the Anni tools: palettes, theming, paths, logging"
 readme = "README.md"
 license = "GPL-3.0-or-later"
@@ -12,6 +12,7 @@ license-files = ["LICENSE"]
 authors = [{ name = "KoiNoYume7" }]
 requires-python = ">=3.11"
 dependencies = [
+    "rich>=13",
     "textual>=8.0,<9",
 ]
 

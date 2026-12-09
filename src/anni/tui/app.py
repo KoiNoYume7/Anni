@@ -28,7 +28,6 @@ colour of the current palette. Textual's command palette (``ctrl+p`` ->
 "Theme") lists the palettes as well.
 """
 
-import json
 import logging
 from collections.abc import Sequence
 from pathlib import Path
@@ -40,19 +39,18 @@ from textual.theme import Theme
 
 from ..palette import Palette, discover_palettes
 from ..paths import shared_paths
+from ..settings import DEFAULT_PALETTE, chosen_palette_name, read_settings, write_setting
 from .preview import PalettePreview
 from .theme import to_theme
 
 log = logging.getLogger(__name__)
-
-SETTINGS_FILE = "settings.json"
 
 
 class AnniApp(App[None]):
     """A Textual app styled by Anni palettes."""
 
     #: Palette used when nothing has been chosen yet, or the saved one is gone.
-    DEFAULT_PALETTE: ClassVar[str] = "midnight-ember"
+    DEFAULT_PALETTE: ClassVar[str] = DEFAULT_PALETTE
 
     BINDINGS: ClassVar[list[BindingType]] = [
         Binding("f2", "next_palette", "Theme"),
@@ -69,7 +67,7 @@ class AnniApp(App[None]):
     ) -> None:
         super().__init__(**kwargs)
         shared = shared_paths()
-        self._settings_dir = settings_dir if settings_dir is not None else shared.config
+        self._settings_dir = settings_dir
         self._palette_dirs = list(palette_dirs) if palette_dirs is not None else [shared.palettes]
         self.palettes: dict[str, Palette] = {}
         self._load_palettes()
@@ -93,12 +91,11 @@ class AnniApp(App[None]):
         return messages
 
     def _initial_theme(self) -> str:
-        saved = self._read_settings().get("palette")
+        # A built-in Textual theme picked from the command palette counts too.
+        saved = read_settings(self._settings_dir).get("palette")
         if isinstance(saved, str) and saved in self.available_themes:
             return saved
-        if self.DEFAULT_PALETTE in self.palettes:
-            return self.DEFAULT_PALETTE
-        return self.palette_names[0]
+        return chosen_palette_name(self.palettes, self._settings_dir, default=self.DEFAULT_PALETTE)
 
     def action_next_palette(self) -> None:
         names = self.palette_names
@@ -126,25 +123,4 @@ class AnniApp(App[None]):
         self.theme_changed_signal.subscribe(self, self._remember_theme)
 
     def _remember_theme(self, theme: Theme) -> None:
-        settings = self._read_settings()
-        if settings.get("palette") == theme.name:
-            return
-        settings["palette"] = theme.name
-        try:
-            self._settings_dir.mkdir(parents=True, exist_ok=True)
-            (self._settings_dir / SETTINGS_FILE).write_text(
-                json.dumps(settings, indent=2) + "\n", encoding="utf-8"
-            )
-        except OSError as error:
-            log.warning("could not save theme choice: %s", error)
-
-    def _read_settings(self) -> dict[str, Any]:
-        path = self._settings_dir / SETTINGS_FILE
-        try:
-            data = json.loads(path.read_text(encoding="utf-8"))
-        except FileNotFoundError:
-            return {}
-        except (OSError, ValueError) as error:
-            log.warning("ignoring unreadable %s: %s", path, error)
-            return {}
-        return data if isinstance(data, dict) else {}
+        write_setting("palette", theme.name, self._settings_dir)

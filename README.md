@@ -4,7 +4,7 @@ The shared foundation of the Anni tools (AnniWin11, AnniZip, AnniAudio,
 ...). Anything more than one Anni project needs lives here, so every tool
 looks, logs and behaves the same way.
 
-> **Status: 0.1.0.** First consumer: AnniWin11.
+> **Status: 0.2.0.** First consumer: AnniWin11.
 
 ## What's inside
 
@@ -13,6 +13,8 @@ looks, logs and behaves the same way.
 | `anni.palette` | Colour palettes as plain TOML files: loading, validation, user overrides. |
 | `anni.tui` | `AnniApp`, a Textual `App` base class: every palette registered as a theme, the choice remembered across all Anni tools, `F2` / `F3` / `F4` keys. |
 | `anni.tui.preview` | `PalettePreview`, a screen showing every colour of the current palette. |
+| `anni.console` | `palette_console()`: a Rich console whose named styles (`ok`, `warning`, `error`, `muted`, `title`, ...) come from the chosen palette, so command-line output matches the TUI. Forces UTF-8 output on legacy Windows code pages. |
+| `anni.settings` | Settings shared by every Anni tool (`%APPDATA%\Anni\settings.json`), e.g. the chosen palette. |
 | `anni.paths` | Per-app folders: `%APPDATA%\<App>` for settings, `%LOCALAPPDATA%\<App>` for logs and state. |
 | `anni.log` | Rotating file logging, set up the same way in every tool. |
 

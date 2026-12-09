@@ -18,4 +18,4 @@
 
 """Shared foundation for the Anni tools: palettes, theming, paths, logging."""
 
-__version__ = "0.1.0"
+__version__ = "0.2.0"

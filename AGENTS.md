@@ -16,6 +16,8 @@ src/anni/
     palettes/*.toml   shipped palettes (data, not code)
     paths.py          %APPDATA% / %LOCALAPPDATA% per app; SHARED = "Anni"
     log.py            setup_logging(app)
+    settings.py       shared settings.json; chosen_palette_name()
+    console.py        palette_console(): Rich output in palette colours
     tui/app.py        AnniApp base class: themes, F2/F3/F4, shared choice
     tui/theme.py      to_theme(): the ONLY role -> Textual variable mapping
     tui/preview.py    PalettePreview screen

@@ -4,7 +4,24 @@ All notable changes to Anni are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.1.0] - Unreleased
+## [0.2.0] - Unreleased
+
+### Added
+
+- `anni.console`: `palette_console()` and `console_theme()`, Rich output
+  styled by the chosen palette through named styles (`ok`, `warning`,
+  `error`, `muted`, `faint`, `primary`, `secondary`, `accent`, `title`,
+  `heading`). `ensure_utf8_output()` keeps marks like ✓ from crashing on
+  legacy Windows code pages.
+- `anni.settings`: read and write the shared `settings.json`;
+  `chosen_palette_name()` used by both the TUI and the console.
+- `rich` is now an explicit dependency.
+
+### Changed
+
+- `AnniApp` stores its palette choice through `anni.settings`.
+
+## [0.1.0] - 2026-12-09
 
 ### Added
 
