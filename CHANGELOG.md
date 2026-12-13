@@ -4,7 +4,17 @@ All notable changes to Anni are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.0] - Unreleased
+## [0.2.1] - Unreleased
+
+### Fixed
+
+- The highlighted row of lists (OptionList, DataTable, ListView, `Select`
+  menus) was drawn in `panel`, the same colour as dialogs, so in a dialog the
+  selection was invisible. The cursor is now a tint of `primary` (30 % when
+  focused, 15 % when not, bold), with a 10 % hover, so it shows on every
+  surface. The `panel` role is no longer used for selection.
+
+## [0.2.0] - 2026-12-09
 
 ### Added
 

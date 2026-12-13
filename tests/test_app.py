@@ -108,3 +108,17 @@ async def test_f4_preview_follows_palette_changes(tmp_path: Path) -> None:
         await pilot.press("escape")
         await pilot.pause()
         assert not isinstance(app.screen, PalettePreview)
+
+
+def test_cursor_shows_on_every_surface() -> None:
+    """The list cursor must differ from the surfaces lists sit on (dialogs are
+    $panel); it is a tint of primary in every shipped palette."""
+    from anni.palette import builtin_palettes
+    from anni.tui.theme import to_theme
+
+    for palette in builtin_palettes():
+        c = palette.colors
+        v = to_theme(palette).variables
+        for key in ("block-cursor-background", "block-cursor-blurred-background"):
+            assert v[key].startswith(c["primary"]), (palette.name, key)
+            assert v[key] not in (c["background"], c["surface"], c["panel"]), palette.name

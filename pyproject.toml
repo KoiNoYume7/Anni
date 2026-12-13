@@ -4,7 +4,7 @@ build-backend = "setuptools.build_meta"
 
 [project]
 name = "anni"
-version = "0.2.0"
+version = "0.2.1"
 description = "Shared foundation for the Anni tools: palettes, theming, paths, logging"
 readme = "README.md"
 license = "GPL-3.0-or-later"

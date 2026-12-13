@@ -41,7 +41,7 @@ ROLES: Mapping[str, str] = MappingProxyType(
     {
         "background": "the app background",
         "surface": "cards and panels",
-        "panel": "headers, hover, selection",
+        "panel": "headers, dialogs, raised areas",
         "foreground": "normal text",
         "muted": "secondary text, labels",
         "faint": "disabled text, hints",

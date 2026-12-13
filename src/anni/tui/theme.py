@@ -43,10 +43,16 @@ def to_theme(palette: Palette) -> Theme:
         "footer-background": c["background"],
         "footer-key-foreground": c["primary"],
         "footer-description-foreground": c["muted"],
-        # Cursor and selection
-        "block-cursor-background": c["panel"],
+        # Cursor and selection (OptionList, DataTable, ListView, Select menus).
+        # A tint of primary, so the highlighted row shows on every surface:
+        # it used to be $panel, the same colour as dialogs, which hid it there.
+        "block-cursor-background": f"{c['primary']} 30%",
         "block-cursor-foreground": c["foreground"],
-        "block-cursor-text-style": "none",
+        "block-cursor-text-style": "bold",
+        "block-cursor-blurred-background": f"{c['primary']} 15%",
+        "block-cursor-blurred-foreground": c["foreground"],
+        "block-cursor-blurred-text-style": "none",
+        "block-hover-background": f"{c['primary']} 10%",
         "input-selection-background": f"{c['primary']} 35%",
         # Scrollbars
         "scrollbar": c["border"],

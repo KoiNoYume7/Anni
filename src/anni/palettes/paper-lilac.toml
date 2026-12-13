@@ -26,7 +26,7 @@ dark = false
 [colors]
 background     = "#F7F4FB"   # app background
 surface        = "#FFFFFF"   # cards and panels
-panel          = "#EEE8F6"   # headers, hover, selected rows
+panel          = "#EEE8F6"   # headers, dialogs, raised areas
 foreground     = "#2A2236"   # normal text
 muted          = "#6E6480"   # secondary text, labels
 faint          = "#A79EB6"   # disabled text, hints

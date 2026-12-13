@@ -26,7 +26,7 @@ A palette assigns a colour to each of 14 roles:
 |---|---|
 | `background` | the app background |
 | `surface` | cards and panels |
-| `panel` | headers, hover, selection |
+| `panel` | headers, dialogs, raised areas |
 | `foreground` | normal text |
 | `muted` | secondary text, labels |
 | `faint` | disabled text, hints |
