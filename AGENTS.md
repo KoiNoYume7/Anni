@@ -21,6 +21,9 @@ src/anni/
     tui/app.py        AnniApp base class: themes, F2/F3/F4, shared choice
     tui/theme.py      to_theme(): the ONLY role -> Textual variable mapping
     tui/preview.py    PalettePreview screen
+powershell/
+    AnniLog/          PowerShell logging module (was the AnniLog repo, v2)
+    AnniArt/          Show-AnniArt banner
 tests/
 ```
 
@@ -41,7 +44,8 @@ Then run the consumers' test suites too (at least AnniWin11's).
   shipped palette, `ROLES`, `to_theme`, the README table, and bump the
   minor version (0.x).
 - No hex colours outside `palettes/*.toml` (tests excepted).
-- Every source file (`.py`, `.tcss`, `.toml` under `src/`) starts with
+- Every source file (`.py`, `.tcss`, `.toml` under `src/`, `.psm1`/`.psd1`
+  under `powershell/`) starts with
   the GPL-3.0 header naming KoiNoYume7; `tests/test_headers.py` enforces it.
 - `mypy --strict`, `ruff`, `pytest` must pass.
 

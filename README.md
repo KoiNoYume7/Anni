@@ -18,6 +18,19 @@ looks, logs and behaves the same way.
 | `anni.paths` | Per-app folders: `%APPDATA%\<App>` for settings, `%LOCALAPPDATA%\<App>` for logs and state. |
 | `anni.log` | Rotating file logging, set up the same way in every tool. |
 
+PowerShell modules for the tools' scripts live in `powershell/` (not part of the
+Python package; scripts import them from the `..\Anni` checkout):
+
+| Module | What it gives you |
+|---|---|
+| `powershell/AnniLog` | `Initialize-AnniLog`, `Write-AnniLog`, `Invoke-AnniCommand`, `Close-AnniLog`: levelled console + file logging; every external command's output is captured in the log; optional session transcript. |
+| `powershell/AnniArt` | `Show-AnniArt`: the ASCII banner scripts print at start-up. |
+
+```powershell
+$anni = if ($env:ANNI_ROOT) { $env:ANNI_ROOT } else { Join-Path $PSScriptRoot '..\Anni' }
+Import-Module (Join-Path $anni 'powershell\AnniLog\AnniLog.psd1')
+```
+
 ## Palettes
 
 A palette assigns a colour to each of 14 roles:
@@ -70,7 +83,7 @@ MyApp().run()
 
 ```toml
 # pyproject.toml of the tool
-dependencies = ["anni>=0.1,<0.2"]
+dependencies = ["anni>=0.2,<0.3"]
 ```
 
 For development, install it editable next to the tool:

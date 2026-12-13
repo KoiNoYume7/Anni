@@ -23,7 +23,14 @@ from pathlib import Path
 import pytest
 
 ROOT = Path(__file__).resolve().parents[1]
-PATTERNS = ("src/**/*.py", "src/**/*.toml", "src/**/*.tcss", "tests/**/*.py")
+PATTERNS = (
+    "src/**/*.py",
+    "src/**/*.toml",
+    "src/**/*.tcss",
+    "tests/**/*.py",
+    "powershell/**/*.psm1",
+    "powershell/**/*.psd1",
+)
 REQUIRED = (
     "Copyright (C) 2026 KoiNoYume7",
     "SPDX-License-Identifier: GPL-3.0-or-later",

@@ -4,7 +4,18 @@ All notable changes to Anni are documented here. The format follows
 [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and the project
 uses [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
-## [0.2.1] - Unreleased
+## [0.2.2] - Unreleased
+
+### Added
+
+- `powershell/AnniLog`: the PowerShell logging module (2.0.0, formerly its
+  own `AnniLog` repository, now kept here): `Initialize-AnniLog`,
+  `Write-AnniLog`, `Invoke-AnniCommand` (captures a command's output in the
+  log), `Close-AnniLog`, optional transcripts. Scripts import it from the
+  `..\Anni` checkout (or `$env:ANNI_ROOT`) instead of carrying copies.
+- `powershell/AnniArt`: `Show-AnniArt`, the start-up banner.
+
+## [0.2.1] - 2026-12-13
 
 ### Fixed
 
